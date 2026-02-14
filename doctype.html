@@ -1,0 +1,1688 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MOODPULSE — Produit digital pour la jeunesse</title>
+  <meta name="description" content="MOODPULSE : un produit digital pensé pour la jeunesse — check-in d'humeur, défis sociaux, playlists, et coaching doux sans jugement." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #07070a;
+      --panel: rgba(255,255,255,.06);
+      --panel2: rgba(255,255,255,.09);
+      --stroke: rgba(255,255,255,.12);
+      --text: rgba(255,255,255,.88);
+      --muted: rgba(255,255,255,.64);
+      --faint: rgba(255,255,255,.40);
+
+      --mint: #63ffd5;
+      --violet: #a78bfa;
+      --amber: #ffcf6d;
+      --rose: #ff6aa6;
+      --ice: #9ae6ff;
+
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --shadow2: 0 14px 40px rgba(0,0,0,.45);
+
+      --radius: 22px;
+      --radius2: 16px;
+
+      --container: 1160px;
+    }
+
+    *{ box-sizing:border-box }
+    html,body{ height:100% }
+    body{
+      margin:0;
+      font-family: "Space Grotesk", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 800px at 18% 18%, rgba(167,139,250,.20), transparent 60%),
+        radial-gradient(900px 700px at 85% 22%, rgba(99,255,213,.16), transparent 55%),
+        radial-gradient(900px 700px at 52% 86%, rgba(255,106,166,.10), transparent 55%),
+        linear-gradient(180deg, #050507 0%, #07070a 40%, #07070a 100%);
+      overflow-x:hidden;
+    }
+
+    /* subtle grain */
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.20'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+      opacity:.26;
+    }
+
+    a{ color:inherit }
+    .container{
+      width:min(var(--container), calc(100% - 40px));
+      margin-inline:auto;
+    }
+
+    /* Top bar */
+    header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, rgba(7,7,10,.78), rgba(7,7,10,.50));
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 14px 0;
+      gap:16px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width: 210px;
+      text-decoration:none;
+    }
+    .logo{
+      width:38px;height:38px;border-radius: 14px;
+      background:
+        radial-gradient(12px 12px at 28% 32%, rgba(255,255,255,.85), rgba(255,255,255,0) 60%),
+        conic-gradient(from 210deg, var(--mint), var(--violet), var(--rose), var(--amber), var(--mint));
+      box-shadow: 0 10px 30px rgba(99,255,213,.10);
+      border: 1px solid rgba(255,255,255,.16);
+      position:relative;
+      overflow:hidden;
+    }
+    .logo::after{
+      content:"";
+      position:absolute;
+      inset:-40%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.16), transparent 45%);
+      transform: rotate(20deg);
+    }
+    .brand b{
+      font-family:"Unbounded", sans-serif;
+      letter-spacing:.3px;
+      font-weight:800;
+      line-height:1.05;
+      font-size: 15px;
+    }
+    .brand span{
+      display:block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top:2px;
+      letter-spacing:.2px;
+    }
+
+    .navlinks{
+      display:flex;
+      align-items:center;
+      gap: 18px;
+      flex: 1;
+      justify-content: center;
+    }
+    .navlinks a{
+      text-decoration:none;
+      color: rgba(255,255,255,.76);
+      font-size: 13px;
+      letter-spacing:.2px;
+      padding: 10px 10px;
+      border-radius: 999px;
+      transition: transform .2s ease, background .2s ease, color .2s ease;
+    }
+    .navlinks a:hover{
+      background: rgba(255,255,255,.06);
+      color: rgba(255,255,255,.92);
+      transform: translateY(-1px);
+    }
+
+    .ctaRow{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:flex-end;
+      min-width: 250px;
+    }
+    .pill{
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: rgba(255,255,255,.78);
+      font-size: 13px;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .pill:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.08);
+      border-color: rgba(255,255,255,.18);
+    }
+
+    .btn{
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      padding: 11px 14px;
+      border-radius: 999px;
+      color: rgba(255,255,255,.90);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing:.2px;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      transition: transform .16s ease, box-shadow .16s ease, background .16s ease, border-color .16s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,.22);
+      cursor:pointer;
+    }
+    .btn.primary{
+      border-color: rgba(99,255,213,.22);
+      background:
+        radial-gradient(120px 90px at 20% 30%, rgba(99,255,213,.22), transparent 60%),
+        radial-gradient(140px 110px at 70% 60%, rgba(167,139,250,.18), transparent 58%),
+        rgba(255,255,255,.06);
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      box-shadow: 0 16px 44px rgba(0,0,0,.34);
+      border-color: rgba(255,255,255,.22);
+    }
+    .btn:active{
+      transform: translateY(0px) scale(.99);
+    }
+
+    .hamb{
+      display:none;
+      width:42px;height:42px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      cursor:pointer;
+      place-items:center;
+    }
+    .hamb svg{ opacity:.9 }
+
+    /* Hero */
+    main{ padding: 26px 0 70px; }
+    .hero{
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: clamp(18px, 3.4vw, 34px);
+      align-items: stretch;
+      padding-top: 22px;
+      position:relative;
+    }
+
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset: -30px -60px auto -60px;
+      height: 260px;
+      background:
+        radial-gradient(220px 130px at 20% 45%, rgba(99,255,213,.14), transparent 65%),
+        radial-gradient(260px 160px at 65% 10%, rgba(255,106,166,.10), transparent 70%),
+        linear-gradient(90deg, rgba(255,255,255,.06), rgba(255,255,255,0));
+      filter: blur(14px);
+      opacity:.75;
+      pointer-events:none;
+    }
+
+    .kicker{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color: rgba(255,255,255,.78);
+      font-size: 13px;
+      letter-spacing:.22px;
+    }
+    .kicker .dot{
+      width:10px;height:10px;border-radius:999px;
+      background: conic-gradient(from 40deg, var(--mint), var(--violet), var(--rose), var(--amber), var(--mint));
+      box-shadow: 0 0 0 5px rgba(99,255,213,.08);
+    }
+
+    h1{
+      margin: 14px 0 12px;
+      font-family: "Unbounded", sans-serif;
+      font-size: clamp(34px, 5vw, 66px);
+      line-height: 1.02;
+      letter-spacing: -0.6px;
+    }
+    .lead{
+      margin: 0 0 18px;
+      color: rgba(255,255,255,.74);
+      font-size: clamp(15px, 1.5vw, 18px);
+      line-height:1.6;
+      max-width: 60ch;
+    }
+
+    .heroActions{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px;
+      align-items:center;
+      margin-top: 14px;
+    }
+
+    .trust{
+      margin-top: 22px;
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px 14px;
+      align-items:center;
+      color: rgba(255,255,255,.62);
+      font-size: 12px;
+    }
+    .trust .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+    }
+    .badge i{
+      width:10px;height:10px;border-radius:999px;
+      background: rgba(255,255,255,.24);
+      box-shadow: 0 0 0 5px rgba(255,255,255,.06);
+    }
+    .badge i.m{ background: rgba(99,255,213,.72); box-shadow: 0 0 0 5px rgba(99,255,213,.12); }
+    .badge i.v{ background: rgba(167,139,250,.74); box-shadow: 0 0 0 5px rgba(167,139,250,.12); }
+    .badge i.r{ background: rgba(255,106,166,.74); box-shadow: 0 0 0 5px rgba(255,106,166,.12); }
+
+    /* Right side: interactive "app preview" (not a card grid; a single UI mock) */
+    .preview{
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.12);
+      background:
+        radial-gradient(600px 280px at 40% 0%, rgba(167,139,250,.18), transparent 55%),
+        radial-gradient(520px 240px at 70% 60%, rgba(99,255,213,.14), transparent 62%),
+        rgba(255,255,255,.04);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+      min-height: 420px;
+    }
+    .previewHeader{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+    }
+    .windowDots{ display:flex; gap:8px; align-items:center; }
+    .windowDots span{
+      width:10px;height:10px;border-radius:999px;
+      background: rgba(255,255,255,.18);
+    }
+    .windowDots span:nth-child(1){ background: rgba(255,106,166,.7) }
+    .windowDots span:nth-child(2){ background: rgba(255,207,109,.7) }
+    .windowDots span:nth-child(3){ background: rgba(99,255,213,.7) }
+    .previewHeader .title{
+      font-size: 12px;
+      color: rgba(255,255,255,.72);
+      letter-spacing: .3px;
+    }
+
+    .previewBody{
+      padding: 16px;
+      display:grid;
+      grid-template-rows: auto auto 1fr;
+      gap: 12px;
+    }
+    .checkin{
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      padding: 14px;
+      overflow:hidden;
+      position:relative;
+    }
+    .checkin::before{
+      content:"";
+      position:absolute; inset:-40%;
+      background: radial-gradient(circle at 30% 30%, rgba(99,255,213,.22), transparent 45%),
+                  radial-gradient(circle at 70% 55%, rgba(167,139,250,.18), transparent 50%),
+                  radial-gradient(circle at 35% 75%, rgba(255,106,166,.14), transparent 55%);
+      filter: blur(18px);
+      opacity:.65;
+      pointer-events:none;
+    }
+    .checkinTop{
+      display:flex; justify-content:space-between; align-items:flex-start; gap:10px;
+      position:relative;
+    }
+    .checkinTop h3{
+      margin:0;
+      font-family:"Unbounded", sans-serif;
+      font-size: 14px;
+      letter-spacing:.2px;
+    }
+    .checkinTop p{
+      margin:4px 0 0;
+      color: rgba(255,255,255,.66);
+      font-size: 12px;
+      line-height:1.5;
+      max-width: 40ch;
+    }
+    .moodChip{
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      padding: 8px 10px;
+      font-size: 12px;
+      color: rgba(255,255,255,.80);
+      white-space:nowrap;
+      position:relative;
+    }
+
+    .sliderWrap{
+      position:relative;
+      margin-top: 12px;
+      display:grid;
+      gap: 10px;
+      z-index:1;
+    }
+    input[type="range"]{
+      -webkit-appearance:none;
+      appearance:none;
+      width:100%;
+      height: 36px;
+      background: transparent;
+      outline:none;
+    }
+    input[type="range"]::-webkit-slider-runnable-track{
+      height: 12px;
+      border-radius: 999px;
+      background:
+        linear-gradient(90deg, rgba(255,106,166,.9), rgba(255,207,109,.9), rgba(99,255,213,.9), rgba(154,230,255,.9));
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.10);
+    }
+    input[type="range"]::-webkit-slider-thumb{
+      -webkit-appearance:none;
+      appearance:none;
+      width: 22px; height: 22px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.95), rgba(255,255,255,.40) 38%, rgba(255,255,255,.08) 70%);
+      border: 1px solid rgba(255,255,255,.22);
+      margin-top: -5px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.35);
+      cursor:pointer;
+    }
+    input[type="range"]::-moz-range-track{
+      height: 12px; border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255,106,166,.9), rgba(255,207,109,.9), rgba(99,255,213,.9), rgba(154,230,255,.9));
+      border: 1px solid rgba(255,255,255,.10);
+    }
+    input[type="range"]::-moz-range-thumb{
+      width:22px;height:22px;border-radius:999px;
+      background: rgba(255,255,255,.9);
+      border: 1px solid rgba(255,255,255,.22);
+      box-shadow: 0 12px 30px rgba(0,0,0,.35);
+      cursor:pointer;
+    }
+
+    .miniRow{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      color: rgba(255,255,255,.70);
+      font-size: 12px;
+    }
+    .miniRow strong{ color: rgba(255,255,255,.88); font-weight:600; }
+    .spark{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+    }
+    .spark svg{ opacity:.9 }
+
+    .feed{
+      display:grid;
+      gap: 10px;
+      grid-template-columns: 1fr;
+    }
+    .prompt{
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      padding: 12px 12px;
+      display:flex;
+      justify-content:space-between;
+      gap: 10px;
+      align-items:flex-start;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .prompt:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.06);
+      border-color: rgba(255,255,255,.16);
+    }
+    .prompt h4{
+      margin:0;
+      font-size: 13px;
+      letter-spacing:.15px;
+    }
+    .prompt p{
+      margin: 4px 0 0;
+      color: rgba(255,255,255,.64);
+      font-size: 12px;
+      line-height:1.5;
+    }
+    .tag{
+      font-size: 11px;
+      color: rgba(255,255,255,.72);
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      padding: 6px 8px;
+      border-radius: 999px;
+      white-space:nowrap;
+    }
+
+    /* Sections */
+    section{ padding: 70px 0; }
+    .sectionHead{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .sectionHead h2{
+      margin:0;
+      font-family:"Unbounded", sans-serif;
+      font-size: clamp(22px, 2.6vw, 34px);
+      letter-spacing: -0.3px;
+      line-height:1.1;
+    }
+    .sectionHead p{
+      margin:0;
+      color: rgba(255,255,255,.68);
+      max-width: 62ch;
+      line-height:1.6;
+      font-size: 14px;
+    }
+
+    /* Features: alternating (no repetitive card grid) */
+    .features{
+      display:grid;
+      gap: 16px;
+    }
+    .featureRow{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 16px;
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.10);
+      background:
+        radial-gradient(800px 240px at 0% 0%, rgba(255,255,255,.06), transparent 60%),
+        rgba(255,255,255,.03);
+      box-shadow: var(--shadow2);
+      position:relative;
+      overflow:hidden;
+    }
+    .featureRow:nth-child(2){
+      grid-template-columns: .9fr 1.1fr;
+      background:
+        radial-gradient(900px 260px at 100% 0%, rgba(255,255,255,.06), transparent 60%),
+        rgba(255,255,255,.03);
+    }
+    .featureRow::before{
+      content:"";
+      position:absolute;
+      inset:-30%;
+      background:
+        radial-gradient(circle at 22% 35%, rgba(99,255,213,.10), transparent 50%),
+        radial-gradient(circle at 70% 30%, rgba(167,139,250,.10), transparent 55%),
+        radial-gradient(circle at 45% 75%, rgba(255,106,166,.08), transparent 55%);
+      filter: blur(22px);
+      opacity:.9;
+      pointer-events:none;
+    }
+    .featureCopy{
+      position:relative;
+      padding: 4px 6px;
+    }
+    .featureCopy h3{
+      margin:0 0 8px;
+      font-family:"Unbounded", sans-serif;
+      font-size: 18px;
+      letter-spacing: -0.2px;
+      line-height:1.2;
+    }
+    .featureCopy p{
+      margin:0 0 12px;
+      color: rgba(255,255,255,.70);
+      line-height:1.65;
+      font-size: 14px;
+      max-width: 68ch;
+    }
+    .bullets{
+      display:grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style:none;
+      color: rgba(255,255,255,.70);
+      font-size: 13px;
+    }
+    .bullets li{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+    }
+    .tick{
+      width: 18px; height: 18px;
+      border-radius: 7px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      flex: 0 0 auto;
+      display:grid;
+      place-items:center;
+      margin-top:2px;
+    }
+    .tick svg{ opacity:.9 }
+
+    .featureViz{
+      position:relative;
+      border-radius: calc(var(--radius) - 6px);
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+      overflow:hidden;
+      min-height: 210px;
+    }
+
+    /* Custom viz variations using SVG */
+    .vizInner{
+      position:absolute; inset:0;
+      display:grid; place-items:center;
+      padding: 12px;
+    }
+    .vizLabel{
+      position:absolute;
+      left: 12px; bottom: 12px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.22);
+      color: rgba(255,255,255,.78);
+      font-size: 12px;
+      letter-spacing:.2px;
+    }
+
+    /* Pricing */
+    .pricing{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .plan{
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.12);
+      background:
+        radial-gradient(700px 260px at 0% 0%, rgba(99,255,213,.10), transparent 60%),
+        rgba(255,255,255,.03);
+      box-shadow: var(--shadow2);
+      padding: 18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .plan:nth-child(2){
+      background:
+        radial-gradient(760px 260px at 100% 0%, rgba(167,139,250,.12), transparent 60%),
+        rgba(255,255,255,.03);
+      border-color: rgba(167,139,250,.22);
+    }
+    .plan::before{
+      content:"";
+      position:absolute; inset:-35%;
+      background:
+        radial-gradient(circle at 25% 35%, rgba(255,207,109,.10), transparent 55%),
+        radial-gradient(circle at 70% 45%, rgba(99,255,213,.10), transparent 55%);
+      filter: blur(26px);
+      opacity:.85;
+      pointer-events:none;
+    }
+    .planHead{ position:relative; display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+    .plan h3{
+      margin:0;
+      font-family:"Unbounded", sans-serif;
+      font-size: 18px;
+      letter-spacing:-0.2px;
+    }
+    .price{
+      font-family:"Unbounded", sans-serif;
+      font-weight:800;
+      font-size: 26px;
+      letter-spacing:-0.6px;
+      margin: 10px 0 6px;
+      position:relative;
+    }
+    .price small{
+      font-family:"Space Grotesk", sans-serif;
+      font-weight:500;
+      font-size: 12px;
+      color: rgba(255,255,255,.64);
+      letter-spacing:.2px;
+    }
+    .plan p{
+      margin: 6px 0 14px;
+      color: rgba(255,255,255,.70);
+      line-height:1.6;
+      position:relative;
+    }
+
+    .plan ul{
+      margin:0;
+      padding:0;
+      list-style:none;
+      display:grid;
+      gap: 10px;
+      color: rgba(255,255,255,.70);
+      font-size: 13px;
+      position:relative;
+    }
+    .plan li{ display:flex; gap:10px; align-items:flex-start; }
+    .plan .btn{
+      width:100%;
+      margin-top: 14px;
+      position:relative;
+    }
+
+    /* FAQ */
+    .faq{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 14px;
+      align-items:start;
+    }
+    details{
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      padding: 12px 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.22);
+    }
+    summary{
+      cursor:pointer;
+      list-style:none;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      font-weight: 600;
+      letter-spacing:.1px;
+      color: rgba(255,255,255,.86);
+    }
+    summary::-webkit-details-marker{ display:none; }
+    .chev{
+      width: 34px; height: 34px;
+      display:grid; place-items:center;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+      transition: transform .18s ease;
+      flex: 0 0 auto;
+    }
+    details[open] .chev{ transform: rotate(180deg); }
+    details p{
+      margin: 10px 0 0;
+      color: rgba(255,255,255,.70);
+      line-height: 1.65;
+      font-size: 13px;
+    }
+
+    /* Footer */
+    footer{
+      padding: 36px 0 50px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.02));
+    }
+    .foot{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      align-items:start;
+    }
+    .foot p{ margin:10px 0 0; color: rgba(255,255,255,.66); line-height:1.6; font-size: 13px; }
+    .footRight{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      align-items:flex-end;
+      justify-content:flex-start;
+    }
+    .footRight .small{
+      color: rgba(255,255,255,.55);
+      font-size: 12px;
+      text-align:right;
+      line-height:1.5;
+    }
+
+    /* Motion: stagger reveal */
+    @keyframes rise{
+      from{ opacity:0; transform: translateY(10px); filter: blur(6px); }
+      to{ opacity:1; transform: translateY(0); filter: blur(0); }
+    }
+    .reveal{
+      opacity:0;
+      animation: rise .7s ease forwards;
+    }
+    .reveal.d1{ animation-delay: .05s }
+    .reveal.d2{ animation-delay: .12s }
+    .reveal.d3{ animation-delay: .19s }
+    .reveal.d4{ animation-delay: .26s }
+    .reveal.d5{ animation-delay: .33s }
+
+    .io{ opacity:0; transform: translateY(12px); filter: blur(6px); }
+    .io.in{ opacity:1; transform:none; filter:none; transition: opacity .7s ease, transform .7s ease, filter .7s ease; }
+
+    /* Responsive */
+    @media (max-width: 960px){
+      .hero{ grid-template-columns: 1fr; }
+      .ctaRow{ min-width: auto; }
+      .navlinks{ display:none; }
+      .hamb{ display:grid; }
+      .preview{ min-height: 380px; }
+      .featureRow, .featureRow:nth-child(2){ grid-template-columns: 1fr; }
+      .pricing{ grid-template-columns: 1fr; }
+      .faq{ grid-template-columns: 1fr; }
+      .foot{ grid-template-columns: 1fr; }
+      .footRight{ align-items:flex-start; }
+      .footRight .small{ text-align:left; }
+    }
+
+    /* Mobile menu */
+    .mobileMenu{
+      display:none;
+      padding: 10px 0 16px;
+    }
+    .mobileMenu.open{ display:block; }
+    .mobileMenu a{
+      display:block;
+      padding: 12px 12px;
+      border-radius: 14px;
+      text-decoration:none;
+      color: rgba(255,255,255,.82);
+      border: 1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.03);
+      margin-top: 10px;
+    }
+    .mobileMenu a:hover{ background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14); }
+
+    /* Modal */
+    .modalOverlay{
+      position:fixed;
+      inset:0;
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(10px);
+      display:none;
+      align-items:flex-end;
+      justify-content:center;
+      padding: 18px;
+      z-index:80;
+    }
+    .modalOverlay.open{ display:flex; }
+    .modal{
+      width: min(720px, 100%);
+      border-radius: 26px;
+      border: 1px solid rgba(255,255,255,.14);
+      background:
+        radial-gradient(900px 280px at 20% 0%, rgba(99,255,213,.14), transparent 55%),
+        radial-gradient(900px 280px at 80% 10%, rgba(167,139,250,.14), transparent 55%),
+        rgba(7,7,10,.86);
+      box-shadow: 0 30px 90px rgba(0,0,0,.65);
+      overflow:hidden;
+    }
+    .modalHead{
+      display:flex; align-items:center; justify-content:space-between; gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+    }
+    .modalHead h3{
+      margin:0;
+      font-family:"Unbounded", sans-serif;
+      font-size: 14px;
+      letter-spacing:.2px;
+    }
+    .closeBtn{
+      width: 40px; height: 40px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color: rgba(255,255,255,.86);
+      cursor:pointer;
+    }
+    .closeBtn:hover{ background: rgba(255,255,255,.07); }
+    .modalBody{ padding: 16px; display:grid; gap: 12px; }
+    .formGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    label{
+      display:grid;
+      gap: 6px;
+      font-size: 12px;
+      color: rgba(255,255,255,.70);
+    }
+    input, select{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      color: rgba(255,255,255,.88);
+      outline:none;
+    }
+    input:focus, select:focus{
+      border-color: rgba(99,255,213,.30);
+      box-shadow: 0 0 0 4px rgba(99,255,213,.10);
+    }
+    .note{
+      color: rgba(255,255,255,.62);
+      font-size: 12px;
+      line-height:1.55;
+    }
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      padding: 12px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(7,7,10,.78);
+      box-shadow: 0 20px 60px rgba(0,0,0,.55);
+      color: rgba(255,255,255,.84);
+      font-size: 13px;
+      display:none;
+      z-index:90;
+    }
+    .toast.show{ display:block; animation: rise .5s ease both; }
+
+    @media (max-width: 640px){
+      .brand{ min-width:auto; }
+      .ctaRow{ min-width:auto; }
+      .formGrid{ grid-template-columns: 1fr; }
+      .modalOverlay{ align-items:stretch; }
+      .modal{ border-radius: 20px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="nav" aria-label="Navigation principale">
+        <a class="brand" href="#top">
+          <span class="logo" aria-hidden="true"></span>
+          <span>
+            <b>MOODPULSE</b>
+            <span>Une app qui transforme l’humeur en action.</span>
+          </span>
+        </a>
+
+        <nav class="navlinks" aria-label="Liens">
+          <a href="#produit">Le produit</a>
+          <a href="#features">Pourquoi ça marche</a>
+          <a href="#prix">Offres</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="ctaRow">
+          <a class="pill" href="#faq" aria-label="Découvrir la FAQ">
+            <span aria-hidden="true">?</span>
+            <span>Questions</span>
+          </a>
+          <button class="btn primary" id="openModalBtn">
+            <span>Tester la beta</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <button class="hamb" id="hambBtn" aria-label="Ouvrir le menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobileMenu" id="mobileMenu" aria-label="Menu mobile">
+        <a href="#produit">Le produit</a>
+        <a href="#features">Pourquoi ça marche</a>
+        <a href="#prix">Offres</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container">
+      <section class="hero" aria-label="Présentation">
+        <div>
+          <div class="kicker reveal d1">
+            <span class="dot" aria-hidden="true"></span>
+            <span>Produit digital pour la jeunesse (13–25) : santé mentale, social, créativité.</span>
+          </div>
+
+          <h1 class="reveal d2">MOODPULSE — l’app qui te fait passer du “mood” au mouvement.</h1>
+
+          <p class="lead reveal d3">
+            Tu fais un <strong>check-in d’humeur</strong> en 5 secondes. L’app te propose ensuite un <strong>micro-défi</strong> (social, sport, focus, self-care),
+            une <strong>playlist</strong> et un <strong>script de message</strong> si tu veux parler à quelqu’un. Zéro culpabilisation. Zéro jugement.
+          </p>
+
+          <div class="heroActions reveal d4">
+            <button class="btn primary" id="scrollToProduit">
+              <span>Voir le concept</span><span aria-hidden="true">↘</span>
+            </button>
+            <button class="btn" id="genChallengeBtn">
+              <span>Générer un défi</span><span aria-hidden="true">⚡</span>
+            </button>
+            <a class="btn" href="#prix">
+              <span>Offres & modèle</span><span aria-hidden="true">⟡</span>
+            </a>
+          </div>
+
+          <div class="trust reveal d5" aria-label="Preuves sociales">
+            <span class="badge"><i class="m" aria-hidden="true"></i>Check-ins rapides</span>
+            <span class="badge"><i class="v" aria-hidden="true"></i>Défis sans pression</span>
+            <span class="badge"><i class="r" aria-hidden="true"></i>Confidentialité d’abord</span>
+          </div>
+        </div>
+
+        <aside class="preview reveal d3" aria-label="Aperçu interactif de l'app">
+          <div class="previewHeader">
+            <div class="windowDots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="title">Aperçu — “Check-in”</div>
+            <div class="title" id="clockTxt" aria-label="Heure"></div>
+          </div>
+
+          <div class="previewBody">
+            <div class="checkin" id="produit">
+              <div class="checkinTop">
+                <div>
+                  <h3>Ton mood, aujourd’hui ?</h3>
+                  <p>Glisse pour te situer. Ensuite, on te propose une action minuscule mais réelle.</p>
+                </div>
+                <div class="moodChip" id="moodChip" aria-live="polite">Mood: posé</div>
+              </div>
+
+              <div class="sliderWrap" aria-label="Sélecteur d'humeur">
+                <input id="moodRange" type="range" min="0" max="100" value="62" aria-label="Niveau d'humeur" />
+                <div class="miniRow">
+                  <span>Énergie</span>
+                  <span class="spark" id="spark">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M13 2L3 14h8l-1 8 11-14h-8l0-6z" stroke="rgba(255,255,255,.86)" stroke-width="2" stroke-linejoin="round"/>
+                    </svg>
+                    <strong id="energyTxt">moyenne+</strong>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="feed" aria-label="Suggestions">
+              <div class="prompt" id="challengePrompt">
+                <div>
+                  <h4 id="challengeTitle">Défi du moment</h4>
+                  <p id="challengeText">Fais 2 minutes de “marche consciente” : regarde 5 choses, écoute 4 sons, ressens 3 textures.</p>
+                </div>
+                <span class="tag" id="challengeTag">focus</span>
+              </div>
+
+              <div class="prompt">
+                <div>
+                  <h4>Message prêt à envoyer</h4>
+                  <p id="msgText">“Hey, petit check-in : t’as 5 min aujourd’hui ? J’aurais besoin de parler.”</p>
+                </div>
+                <span class="tag">social</span>
+              </div>
+
+              <div class="prompt">
+                <div>
+                  <h4>Playlist “mood-match”</h4>
+                  <p id="playlistText">Ambiance : chill + dopamine douce (lofi, afrobeat soft, pop solaire).</p>
+                </div>
+                <span class="tag">audio</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="features" aria-label="Fonctionnalités">
+        <div class="sectionHead io">
+          <div>
+            <h2>Un produit digital qui intéresse vraiment la jeunesse</h2>
+            <p>
+              MOODPULSE mélange trois choses que les jeunes utilisent déjà : <strong>mood</strong>, <strong>formats courts</strong>,
+              et <strong>social</strong> — mais avec une intention : aider à se réguler, se motiver et se connecter.
+            </p>
+          </div>
+          <a class="btn" href="#prix">
+            <span>Voir le modèle</span><span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="features">
+          <article class="featureRow io">
+            <div class="featureCopy">
+              <h3>1) Check-in ultra rapide, zéro blabla</h3>
+              <p>
+                5 secondes. Pas un questionnaire interminable. Un geste simple, répétable, qui crée une trace sans être lourd.
+                L’app transforme ensuite ton mood en <strong>prochaine action</strong> (petite, faisable).
+              </p>
+              <ul class="bullets">
+                <li>
+                  <span class="tick" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                      <path d="M20 6L9 17l-5-5" stroke="rgba(255,255,255,.86)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <span>Mode “anonyme” (pas de feed public par défaut).</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                      <path d="M20 6L9 17l-5-5" stroke="rgba(255,255,255,.86)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <span>Rappels doux et personnalisables (pas agressifs).</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                      <path d="M20 6L9 17l-5-5" stroke="rgba(255,255,255,.86)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <span>Graph “mood → habitudes” pour repérer ses patterns.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="featureViz" aria-label="Visualisation des tendances">
+              <div class="vizInner" aria-hidden="true">
+                <svg viewBox="0 0 520 260" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+                  <defs>
+                    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0" stop-color="#ff6aa6" stop-opacity=".9"/>
+                      <stop offset=".35" stop-color="#ffcf6d" stop-opacity=".9"/>
+                      <stop offset=".70" stop-color="#63ffd5" stop-opacity=".9"/>
+                      <stop offset="1" stop-color="#9ae6ff" stop-opacity=".9"/>
+                    </linearGradient>
+                    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+                      <feGaussianBlur stdDeviation="6" result="b"/>
+                      <feColorMatrix in="b" type="matrix"
+                        values="1 0 0 0 0
+                                0 1 0 0 0
+                                0 0 1 0 0
+                                0 0 0 .55 0" result="bb"/>
+                      <feMerge>
+                        <feMergeNode in="bb"/>
+                        <feMergeNode in="SourceGraphic"/>
+                      </feMerge>
+                    </filter>
+                  </defs>
+
+                  <rect x="18" y="18" width="484" height="224" rx="18" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.10)"/>
+                  <g opacity=".7">
+                    <path d="M48 202H474" stroke="rgba(255,255,255,.14)"/>
+                    <path d="M48 160H474" stroke="rgba(255,255,255,.08)"/>
+                    <path d="M48 118H474" stroke="rgba(255,255,255,.08)"/>
+                    <path d="M48 76H474" stroke="rgba(255,255,255,.08)"/>
+                  </g>
+
+                  <path d="M48 168
+                           C 92 120, 118 206, 160 158
+                           S 230 84, 280 112
+                           S 350 196, 402 148
+                           S 450 86, 474 104"
+                        fill="none" stroke="url(#g1)" stroke-width="10" stroke-linecap="round" filter="url(#soft)"/>
+
+                  <g>
+                    <circle cx="160" cy="158" r="7" fill="#63ffd5"/>
+                    <circle cx="280" cy="112" r="7" fill="#ffcf6d"/>
+                    <circle cx="402" cy="148" r="7" fill="#a78bfa"/>
+                  </g>
+
+                  <text x="44" y="46" fill="rgba(255,255,255,.76)" font-size="14" font-family="Space Grotesk">Tendance mood (7 jours)</text>
+                </svg>
+              </div>
+              <div class="vizLabel">patterns, pas perfection</div>
+            </div>
+          </article>
+
+          <article class="featureRow io">
+            <div class="featureViz" aria-label="Défis communautaires">
+              <div class="vizInner" aria-hidden="true">
+                <svg viewBox="0 0 520 260" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+                  <defs>
+                    <linearGradient id="g2" x1="0" y1="1" x2="1" y2="0">
+                      <stop offset="0" stop-color="#63ffd5" stop-opacity=".85"/>
+                      <stop offset=".5" stop-color="#a78bfa" stop-opacity=".85"/>
+                      <stop offset="1" stop-color="#ff6aa6" stop-opacity=".85"/>
+                    </linearGradient>
+                  </defs>
+
+                  <rect x="18" y="18" width="484" height="224" rx="18" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.10)"/>
+                  <g opacity=".95">
+                    <circle cx="130" cy="120" r="44" fill="rgba(99,255,213,.10)" stroke="rgba(99,255,213,.22)"/>
+                    <circle cx="260" cy="96" r="56" fill="rgba(167,139,250,.10)" stroke="rgba(167,139,250,.22)"/>
+                    <circle cx="382" cy="134" r="48" fill="rgba(255,106,166,.10)" stroke="rgba(255,106,166,.22)"/>
+                    <path d="M120 194 C 170 160, 210 164, 260 186 C 314 210, 346 206, 404 170" stroke="url(#g2)" stroke-width="8" stroke-linecap="round" opacity=".85"/>
+                  </g>
+
+                  <g fill="rgba(255,255,255,.78)" font-family="Space Grotesk" font-size="12">
+                    <text x="86" y="232">squad</text>
+                    <text x="236" y="232">coop</text>
+                    <text x="372" y="232">créa</text>
+                  </g>
+
+                  <text x="44" y="46" fill="rgba(255,255,255,.76)" font-size="14" font-family="Space Grotesk">Défis en duo / squad</text>
+                </svg>
+              </div>
+              <div class="vizLabel">social sans drama</div>
+            </div>
+
+            <div class="featureCopy">
+              <h3>2) Défis “IRL” + scripts de messages</h3>
+              <p>
+                L’engagement des jeunes augmente quand c’est <strong>court</strong>, <strong>partageable</strong> et <strong>actionnable</strong>.
+                MOODPULSE propose des défis ultra simples (2–10 minutes) et des messages prêts à envoyer pour briser la gêne.
+              </p>
+              <ul class="bullets">
+                <li>
+                  <span class="tick" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                      <path d="M20 6L9 17l-5-5" stroke="rgba(255,255,255,.86)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <span>Défis “anti-procrastination” (2 minutes = gagné).</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                      <path d="M20 6L9 17l-5-5" stroke="rgba(255,255,255,.86)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <span>Coop : “viens, on le fait ensemble”, sans exposer sa vie.</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                      <path d="M20 6L9 17l-5-5" stroke="rgba(255,255,255,.86)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <span>Récompenses : styles, thèmes, sons — pas “devoirs”.</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="featureRow io">
+            <div class="featureCopy">
+              <h3>3) Coaching doux + confidentialité</h3>
+              <p>
+                L’app n’est pas une thérapie. C’est un <strong>coach d’habitudes</strong> : respiration, focus, routine du soir,
+                “reset” après une journée lourde. Et surtout : contrôle total sur ce qui est partagé.
+              </p>
+              <ul class="bullets">
+                <li>
+                  <span class="tick" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                      <path d="M20 6L9 17l-5-5" stroke="rgba(255,255,255,.86)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <span>Mode “invisible” : check-ins privés, export local.</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                      <path d="M20 6L9 17l-5-5" stroke="rgba(255,255,255,.86)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <span>Ressources d’aide (si ça va vraiment pas) en 1 tap.</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                      <path d="M20 6L9 17l-5-5" stroke="rgba(255,255,255,.86)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <span>Pas de feed “toxique” : l’app te sert, pas l’inverse.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="featureViz" aria-label="Confidentialité et contrôle">
+              <div class="vizInner" aria-hidden="true">
+                <svg viewBox="0 0 520 260" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+                  <defs>
+                    <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#9ae6ff" stop-opacity=".9"/>
+                      <stop offset=".5" stop-color="#63ffd5" stop-opacity=".85"/>
+                      <stop offset="1" stop-color="#a78bfa" stop-opacity=".9"/>
+                    </linearGradient>
+                    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+                      <feGaussianBlur stdDeviation="8" result="b"/>
+                      <feMerge>
+                        <feMergeNode in="b"/>
+                        <feMergeNode in="SourceGraphic"/>
+                      </feMerge>
+                    </filter>
+                  </defs>
+
+                  <rect x="18" y="18" width="484" height="224" rx="18" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.10)"/>
+                  <g transform="translate(0,4)">
+                    <path d="M260 78c28 0 52 22 52 50v14H208v-14c0-28 24-50 52-50z" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.12)"/>
+                    <rect x="198" y="132" width="124" height="84" rx="18" fill="rgba(0,0,0,.20)" stroke="rgba(255,255,255,.14)"/>
+                    <path d="M248 168c0-8 6-14 14-14s14 6 14 14c0 6-3 10-7 12v14h-14v-14c-4-2-7-6-7-12z"
+                          fill="url(#g3)" filter="url(#glow)" opacity=".9"/>
+                  </g>
+                  <text x="44" y="46" fill="rgba(255,255,255,.76)" font-size="14" font-family="Space Grotesk">Confidentialité par design</text>
+                  <text x="44" y="70" fill="rgba(255,255,255,.58)" font-size="12" font-family="Space Grotesk">partage = opt-in, toujours</text>
+                </svg>
+              </div>
+              <div class="vizLabel">contrôle total</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="prix" aria-label="Offres">
+        <div class="sectionHead io">
+          <div>
+            <h2>Modèle simple (et pas relou)</h2>
+            <p>
+              Pour intéresser la jeunesse, le produit doit être <strong>accessible</strong> et la monétisation doit rester claire.
+              Ici : une version gratuite solide + un “Plus” pour ceux qui veulent aller plus loin.
+            </p>
+          </div>
+        </div>
+
+        <div class="pricing">
+          <article class="plan io" aria-label="Offre Gratuite">
+            <div class="planHead">
+              <h3>Free</h3>
+              <span class="tag">starter</span>
+            </div>
+            <div class="price">0€ <small>/ mois</small></div>
+            <p>Pour commencer sans pression : check-ins, défis, et playlists mood-match.</p>
+            <ul>
+              <li><span class="tick" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <path d="M20 6L9 17l-5-5" stroke="rgba(255,255,255,.86)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg></span>
+                <span>Check-in d’humeur + historique 14 jours</span>
+              </li>
+              <li><span class="tick" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <path d="M20 6L9 17l-5-5" stroke="rgba(255,255,255,.86)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg></span>
+                <span>Défis quotidiens (solo + duo)</span>
+              </li>
+              <li><span class="tick" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <path d="M20 6L9 17l-5-5" stroke="rgba(255,255,255,.86)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg></span>
+                <span>Scripts de messages “check-in”</span>
+              </li>
+            </ul>
+            <button class="btn" data-open-modal="1">
+              <span>Rejoindre la beta</span><span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="plan io" aria-label="Offre Plus">
+            <div class="planHead">
+              <h3>Plus</h3>
+              <span class="tag">premium</span>
+            </div>
+            <div class="price">3,99€ <small>/ mois</small></div>
+            <p>Pour créer des routines qui tiennent : coaching, stats, et thèmes (sans pub).</p>
+            <ul>
+              <li><span class="tick" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <path d="M20 6L9 17l-5-5" stroke="rgba(255,255,255,.86)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg></span>
+                <span>Historique illimité + “patterns” (heures, triggers)</span>
+              </li>
+              <li><span class="tick" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <path d="M20 6L9 17l-5-5" stroke="rgba(255,255,255,.86)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg></span>
+                <span>Coaching doux (sleep reset, focus, anti-anxiété)</span>
+              </li>
+              <li><span class="tick" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <path d="M20 6L9 17l-5-5" stroke="rgba(255,255,255,.86)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg></span>
+                <span>Thèmes + sons + widgets “mood”</span>
+              </li>
+            </ul>
+            <button class="btn primary" data-open-modal="1">
+              <span>Tester Plus</span><span aria-hidden="true">⟡</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <section id="faq" aria-label="FAQ">
+        <div class="sectionHead io">
+          <div>
+            <h2>FAQ (utile, sans jargon)</h2>
+            <p>Pour un produit jeunesse, la confiance est la base : transparence sur les données, la modération et l’intention.</p>
+          </div>
+        </div>
+
+        <div class="faq">
+          <details class="io">
+            <summary>
+              <span>Ça remplace un psy ?</span>
+              <span class="chev" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M6 9l6 6 6-6" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </summary>
+            <p>
+              Non. MOODPULSE est un outil d’habitudes et de soutien. En cas de détresse, l’app met en avant des ressources d’aide locales.
+            </p>
+          </details>
+
+          <details class="io">
+            <summary>
+              <span>Et mes données ?</span>
+              <span class="chev" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M6 9l6 6 6-6" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </summary>
+            <p>
+              Principes : <strong>minimisation</strong>, <strong>contrôle</strong>, <strong>opt-in</strong>. Pas de feed public par défaut. Export possible.
+            </p>
+          </details>
+
+          <details class="io">
+            <summary>
+              <span>Comment ça garde l’engagement sans devenir toxique ?</span>
+              <span class="chev" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M6 9l6 6 6-6" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </summary>
+            <p>
+              Défis courts, récompenses cosmétiques, et “streak” optionnel (désactivable). Pas de comparaisons publiques.
+            </p>
+          </details>
+
+          <details class="io">
+            <summary>
+              <span>Pour qui exactement ?</span>
+              <span class="chev" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M6 9l6 6 6-6" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </summary>
+            <p>
+              13–25 ans (collège/lycée/études/jeunes actifs). Le ton est ajustable : “soft”, “neutre”, ou “coach”.
+            </p>
+          </details>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer aria-label="Pied de page">
+    <div class="container">
+      <div class="foot">
+        <div>
+          <a class="brand" href="#top" style="min-width:auto">
+            <span class="logo" aria-hidden="true"></span>
+            <span>
+              <b>MOODPULSE</b>
+              <span>Du mood au mouvement.</span>
+            </span>
+          </a>
+          <p>
+            Concept de produit digital orienté jeunesse : check-in émotionnel, micro-actions, social sans drama et confidentialité.
+            Ce site est une maquette (front) — prêt pour une vraie app.
+          </p>
+        </div>
+
+        <div class="footRight">
+          <button class="btn primary" data-open-modal="1">
+            <span>Demander accès beta</span><span aria-hidden="true">→</span>
+          </button>
+          <div class="small">
+            <div>© <span id="year"></span> MOODPULSE</div>
+            <div>Design : dark editorial + néon doux (sans “AI gradient”).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modalOverlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modalHead">
+        <h3 id="modalTitle">Accès beta — 20 secondes</h3>
+        <button class="closeBtn" id="closeModalBtn" aria-label="Fermer">✕</button>
+      </div>
+      <div class="modalBody">
+        <div class="formGrid">
+          <label>
+            Prénom
+            <input id="nameInput" autocomplete="given-name" placeholder="Ex. Lina" />
+          </label>
+          <label>
+            Âge
+            <select id="ageSelect">
+              <option value="">Choisir…</option>
+              <option>13–15</option>
+              <option>16–18</option>
+              <option>19–22</option>
+              <option>23–25</option>
+              <option>25+</option>
+            </select>
+          </label>
+          <label style="grid-column: 1 / -1;">
+            Email (pour l’invitation)
+            <input id="emailInput" type="email" autocomplete="email" placeholder="tonmail@exemple.com" />
+          </label>
+        </div>
+        <p class="note">
+          On t’enverra une invite et 2 questions rapides. Pas de spam. Tu peux te désinscrire quand tu veux.
+        </p>
+        <button class="btn primary" id="submitBetaBtn">
+          <span>Envoyer</span><span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const $ = (s, el=document) => el.querySelector(s);
+    const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
+
+    // Year
+    $("#year").textContent = new Date().getFullYear();
+
+    // Clock in preview header
+    function tickClock(){
+      const d = new Date();
+      const hh = String(d.getHours()).padStart(2,'0');
+      const mm = String(d.getMinutes()).padStart(2,'0');
+      $("#clockTxt").textContent = `${hh}:${mm}`;
+    }
+    tickClock();
+    setInterval(tickClock, 15000);
+
+    // Mobile menu
+    const hambBtn = $("#hambBtn");
+    const mobileMenu = $("#mobileMenu");
+    hambBtn?.addEventListener("click", () => {
+      const open = mobileMenu.classList.toggle("open");
+      hambBtn.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+    });
+    $$("#mobileMenu a").forEach(a => a.addEventListener("click", () => mobileMenu.classList.remove("open")));
+
+    // Smooth scroll
+    $("#scrollToProduit")?.addEventListener("click", () => {
+      $("#produit")?.scrollIntoView({behavior:"smooth", block:"center"});
+    });
+
+    // Mood mapping
+    const moodRange = $("#moodRange");
+    const moodChip = $("#moodChip");
+    const energyTxt = $("#energyTxt");
+    const playlistText = $("#playlistText");
+    const msgText = $("#msgText");
+
+    function moodFromValue(v){
+      if (v < 18) return {mood:"à plat", energy:"très basse", playlist:"reset doux (piano + pluie + ambient)", msg:"“Hey, je suis pas au top. Tu peux juste rester avec moi (même en silence) ?”"};
+      if (v < 38) return {mood:"fragile", energy:"basse", playlist:"lofi + voix légères (sans pression)", msg:"“Je traverse un truc. T’as 10 min pour un vocal ?”"};
+      if (v < 58) return {mood:"neutre", energy:"moyenne", playlist:"indie pop calme + beats lents", msg:"“Petit check-in : tu fais quoi aujourd’hui ? Ça me ferait du bien de parler.”"};
+      if (v < 78) return {mood:"posé", energy:"moyenne+", playlist:"chill + dopamine douce (lofi, afrobeat soft)", msg:"“Hey, t’es chaud·e pour un café / une marche cette semaine ?”"};
+      return {mood:"on fire", energy:"haute", playlist:"hyperpop soft + bangers lumineux", msg:"“J’ai une énergie de fou, viens on lance un mini projet / une sortie !”"};
+    }
+
+    function applyMood(v){
+      const m = moodFromValue(v);
+      moodChip.textContent = `Mood: ${m.mood}`;
+      energyTxt.textContent = m.energy;
+      playlistText.textContent = `Ambiance : ${m.playlist}.`;
+      msgText.textContent = m.msg;
+    }
+    applyMood(parseInt(moodRange.value,10));
+    moodRange.addEventListener("input", (e) => applyMood(parseInt(e.target.value,10)));
+
+    // Challenge generator
+    const challengeTitle = $("#challengeTitle");
+    const challengeText = $("#challengeText");
+    const challengeTag = $("#challengeTag");
+
+    const challenges = [
+      {tag:"focus", title:"Défi du moment", text:"Chrono 6 minutes : range un seul espace (bureau / sac / chambre). Stop quand ça sonne."},
+      {tag:"social", title:"Défi du moment", text:"Envoie un message simple à quelqu’un : “Tu veux une mini marche cette semaine ?”"},
+      {tag:"self-care", title:"Défi du moment", text:"Respiration 4–6 : inspire 4s, expire 6s. 8 cycles. Pas besoin de “bien faire”."},
+      {tag:"créa", title:"Défi du moment", text:"Fais une photo “mood” (ombre, texture, détail). Ajoute 3 mots. C’est tout."},
+      {tag:"sport", title:"Défi du moment", text:"2 minutes : squats lents ou étirements dos/nuque. L’objectif = bouger, pas performer."},
+      {tag:"courage", title:"Défi du moment", text:"Écris une phrase que tu repousses : “Aujourd’hui, je peux faire juste la première étape : ____.”"}
+    ];
+
+    function pickChallenge(){
+      const v = parseInt(moodRange.value,10);
+      // Slightly bias based on mood
+      let pool = challenges;
+      if (v < 38) pool = challenges.filter(c => ["self-care","focus","courage"].includes(c.tag));
+      else if (v > 78) pool = challenges.filter(c => ["sport","créa","social","focus"].includes(c.tag));
+      const c = pool[Math.floor(Math.random() * pool.length)];
+      challengeTitle.textContent = c.title;
+      challengeText.textContent = c.text;
+      challengeTag.textContent = c.tag;
+    }
+
+    $("#genChallengeBtn")?.addEventListener("click", () => {
+      pickChallenge();
+      toast("Défi généré. Petit pas, gros impact.");
+      $("#challengePrompt").scrollIntoView({behavior:"smooth", block:"center"});
+    });
+
+    // Toast
+    const toastEl = $("#toast");
+    let toastTimer = null;
+    function toast(message){
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+    }
+
+    // Modal logic
+    const overlay = $("#modalOverlay");
+    const openModalBtn = $("#openModalBtn");
+    const closeModalBtn = $("#closeModalBtn");
+    const submitBetaBtn = $("#submitBetaBtn");
+    const openers = $$("[data-open-modal='1']");
+
+    function openModal(){
+      overlay.classList.add("open");
+      document.body.style.overflow = "hidden";
+      setTimeout(() => $("#nameInput")?.focus(), 60);
+    }
+    function closeModal(){
+      overlay.classList.remove("open");
+      document.body.style.overflow = "";
+      openModalBtn?.focus();
+    }
+
+    openModalBtn?.addEventListener("click", openModal);
+    openers.forEach(b => b.addEventListener("click", openModal));
+    closeModalBtn?.addEventListener("click", closeModal);
+
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && overlay.classList.contains("open")) closeModal();
+    });
+
+    submitBetaBtn?.addEventListener("click", () => {
+      const name = ($("#nameInput").value || "").trim();
+      const email = ($("#emailInput").value || "").trim();
+      const age = ($("#ageSelect").value || "").trim();
+
+      if (!email || !email.includes("@")){
+        toast("Ajoute un email valide pour recevoir l’invitation.");
+        $("#emailInput")?.focus();
+        return;
+      }
+      toast(`Merci${name ? " " + name : ""} ! Invitation beta en préparation.`);
+      closeModal();
+
+      // Reset fields (demo)
+      $("#nameInput").value = "";
+      $("#emailInput").value = "";
+      $("#ageSelect").value = "";
+    });
+
+    // IntersectionObserver reveal
+    const ioEls = $$(".io");
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting){
+          en.target.classList.add("in");
+          obs.unobserve(en.target);
+        }
+      });
+    }, {threshold: 0.14});
+    ioEls.forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>
